@@ -1,5 +1,19 @@
 # Operator runbook
 
+## Mission traversal
+
+| Step | Repository | Handoff question and record |
+| --- | --- | --- |
+| 1 | [Mission Requirements](https://github.com/CollaborativeMinD/HMT-Mission-Requirements) | For requirement **x** and inputs **u**, declare expected effect **y**, evidence gate **e**, and falsifier. |
+| 2 | [Architecture Platform](https://github.com/CollaborativeMinD/Policy-as-Code-Architecture-Platform) | Select and verify patterns that can produce **y**; carry selection, ZIP and receipt. |
+| 3 | [Substrate Lab](https://github.com/CollaborativeMinD/Policy-as-Code-Substrate-Evaluation-Lab) | Admit scenario and record execution status, modeled substrate effect and fidelity. |
+| 4 | [Governed Models](https://github.com/CollaborativeMinD/Policy-as-Code-Governed-Model-Families) | Run the admitted model/task; carry revision, inputs, result and receipt. |
+| 5 | [Mission Assurance](https://github.com/CollaborativeMinD/HMT-Mission-Assurance) | Compare assembled effects and witnesses with **x**; record disposition and every finding. |
+| 6 | [Reverse Root Cause Analysis](https://github.com/CollaborativeMinD/HMT-Reverse-Root-Cause-Analysis) | On a demonstrated contradiction, test causes, repair and regress; return to assurance. |
+
+Admit the exact scenario digest and carry both execution status and modeled disposition forward. Use the [traversal guide](https://github.com/CollaborativeMinD/HMT-Mission-Requirements/blob/main/docs/mission-traversal.md) and [handoff schema](https://github.com/CollaborativeMinD/HMT-Mission-Requirements/blob/main/docs/mission-handoff-v1.schema.json) to index native receipts. The handoff links `x + u -> y -> e` across stages. Holds and gaps stay visible; a modeled or local effect is not a deployed effect. A clean scoped assurance review ends the run; a witnessed contradiction enters RRCA and returns for review.
+
+
 1. Copy the closest file in `policies/`. Give a new experiment a distinct name. For a revision of an active name, increase its generation.
 2. Declare all parameters and observations. Each parameter inherits its value and provenance from the pinned catalog unless its name appears in `overrides`. To change one, declare its value and add its name to that list. The original contract validates the override. For a source injection, give the source reference and payload together. A payload and a manual override cannot own the same field.
 3. Choose `teaching-fixture` for exact v2.0.0 example observations. Choose `operator-supplied` for explicit experimental inputs. Supply units when using the original value/unit representation. Each disturbance declares its target, severity, onset, rise, end, and recovery. Use `end_s = "open"` for an open-ended disturbance.
